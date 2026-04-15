@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>46=ん</title>
+    <meta
+      name="description"
+      content="50音の番号から、身近な日本語のことばを答える学習ゲームです。"
+    />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="hero">
+        <p class="eyebrow">46=ん</p>
+        <h1>46=ん</h1>
+        <p class="lead">
+          基本46文字だけで書ける、よく知られた日本語のことばから出題します。
+          名詞・動詞・形容詞を中心に、約1000語の語彙で
+          <code>番号→ことば</code> と <code>ことば→番号</code> の両方を遊べます。
+        </p>
+      </section>
+
+      <section class="game-card" aria-labelledby="quiz-title">
+        <div class="card-header">
+          <div>
+            <p class="section-label">現在の問題</p>
+            <h2 id="quiz-title">46=ん</h2>
+          </div>
+          <button id="new-question-button" class="ghost-button" type="button">
+            新しい問題
+          </button>
+        </div>
+
+        <div class="controls">
+          <div class="mode-switch" aria-label="出題モード">
+            <button id="mode-forward" class="mode-button is-active" type="button">
+              番号→ことば
+            </button>
+            <button id="mode-reverse" class="mode-button" type="button">
+              ことば→番号
+            </button>
+          </div>
+          <p id="pool-description" class="pool-description"></p>
+        </div>
+
+        <div class="prompt-panel">
+          <p id="prompt-label" class="prompt-label">表示された番号</p>
+          <output id="question-content" class="question-display" aria-live="polite"></output>
+        </div>
+
+        <form id="answer-form" class="answer-form">
+          <label id="answer-label" for="answer-input">答えを入力</label>
+          <div class="answer-row">
+            <input
+              id="answer-input"
+              name="answer"
+              type="text"
+              inputmode="kana"
+              autocomplete="off"
+              placeholder="ひらがなで入力"
+              required
+            />
+            <button class="primary-button" type="submit">答え合わせ</button>
+          </div>
+        </form>
+
+        <div class="stats" aria-label="成績">
+          <div class="stat">
+            <span class="stat-label">正解数</span>
+            <strong id="correct-count">0</strong>
+          </div>
+          <div class="stat">
+            <span class="stat-label">挑戦数</span>
+            <strong id="attempt-count">0</strong>
+          </div>
+          <div class="stat">
+            <span class="stat-label">連続正解</span>
+            <strong id="streak-count">0</strong>
+          </div>
+        </div>
+
+        <p id="result-message" class="result-message" aria-live="polite"></p>
+      </section>
+
+      <section class="table-card" aria-labelledby="table-title">
+        <div class="card-header">
+          <div>
+            <p class="section-label">番号一覧</p>
+            <h2 id="table-title">ひらがな対応表</h2>
+          </div>
+        </div>
+        <div id="kana-grid" class="kana-grid" aria-live="polite"></div>
+      </section>
+
+      <footer class="site-footer">
+        <p id="coverage-note" class="coverage-note"></p>
+        <p class="data-note">
+          語彙データは
+          <a href="https://www.edrdg.org/jmdict/j_jmdict.html" target="_blank" rel="noreferrer">
+            JMdict
+          </a>
+          と
+          <a href="https://github.com/hingston/japanese" target="_blank" rel="noreferrer">
+            University of Leeds Corpus ベースの頻度表
+          </a>
+          をもとに自動抽出しています。
+        </p>
+      </footer>
+    </main>
+
+    <script src="./words.js"></script>
+    <script src="./script.js"></script>
+  </body>
+</html>
