@@ -372,5 +372,10 @@ try {
     button.disabled = true;
   }
 
-  setResultMessage("語彙データの読み込みに失敗しました。words.js を確認してください。", "error");
+  const message =
+    WORDS.length === 0
+      ? "語彙データの読み込みに失敗しました。ページを再読み込みしてください。"
+      : "画面の初期化に失敗しました。ページを再読み込みしてください。";
+
+  setResultMessage(message, "error");
 }
