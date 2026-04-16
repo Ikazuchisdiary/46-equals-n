@@ -34,15 +34,21 @@ node scripts/build-word-bank.mjs
 
 ## Cloudflare Pages
 
-Git 連携でデプロイする場合の想定:
+現在の本番公開は Cloudflare Pages の既存プロジェクト `46-equals-n` に対して行います。
 
-- Build command: `exit 0`
-- Build output directory: `public`
+GitHub Actions で `main` への push を自動デプロイにする場合:
 
-Direct Upload を使う場合:
+- GitHub Actions ワークフロー: `.github/workflows/pages-deploy.yml`
+- GitHub Variables: `CLOUDFLARE_ACCOUNT_ID=c0859a80547e1b4f84652b5b2eb8bdcd`
+- GitHub Secrets: `CLOUDFLARE_API_TOKEN`
+- デプロイ先: Cloudflare Pages project `46-equals-n`
+
+`CLOUDFLARE_API_TOKEN` は、Cloudflare で Pages へ deploy できる権限を持つ API Token を発行して GitHub Secrets に登録してください。
+
+手動で Direct Upload する場合:
 
 ```bash
-npx wrangler pages deploy public
+npx wrangler pages deploy public --project-name=46-equals-n
 ```
 
 ## ディレクトリ構成
